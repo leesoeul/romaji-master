@@ -66,6 +66,9 @@ input {
   column-gap: 18px;
   flex: 0 1 auto;
   min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .brand-logo {
@@ -98,7 +101,8 @@ input {
 
 .ghost-btn,
 .primary-btn,
-.danger-btn {
+.danger-btn,
+.delete-item-btn {
   border: 0;
   cursor: pointer;
   border-radius: 999px;
@@ -119,6 +123,17 @@ input {
   box-shadow: 0 8px 16px rgba(255, 122, 47, 0.25);
 }
 
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-icon {
+  display: inline-block;
+  margin-right: 4px;
+}
+
 .danger-btn {
   background: #2b2a28;
   color: white;
@@ -127,6 +142,7 @@ input {
 .ghost-btn:hover,
 .primary-btn:hover,
 .danger-btn:hover,
+.delete-item-btn:hover,
 .toggle-btn:hover {
   transform: translateY(-1px);
 }
@@ -207,6 +223,21 @@ input {
   font-size: 13px;
 }
 
+.home-intro {
+  margin: 4px 4px 18px;
+  max-width: 42rem;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.home-intro strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .romaji-wrap {
   overflow: auto;
   border-radius: 16px;
@@ -224,7 +255,9 @@ input {
   border: 1px solid #d5d5d5;
   text-align: center;
   padding: 7px 4px;
-  height: 34px;
+  height: auto;
+  min-height: 34px;
+  line-height: 1.35;
 }
 
 .romaji-table .kana {
@@ -455,6 +488,11 @@ body.fit-screen .brand p {
   line-height: 1.35;
   margin-bottom: 8px;
   flex: 0 0 auto;
+}
+
+/* IME 모드에서만 로마자 크기 축소 */
+.ime-mode .yomi {
+  font-size: clamp(15px, 3vw, 28px);
 }
 
 .yomi span {
@@ -1023,3 +1061,275 @@ kbd {
     overflow-x: auto;
   }
 }
+
+/* =============================================================================
+   커스텀 연습 기능
+   ============================================================================= */
+
+/* 카드 내 수정 버튼 */
+.card {
+  position: relative;
+}
+
+.card-edit-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, transform 0.15s;
+  z-index: 2;
+}
+
+.card-edit-btn:hover {
+  background: var(--orange);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* 커스텀 모달 패널 */
+.custom-modal-panel {
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Picker view 추가 버튼 */
+#add-custom-from-picker {
+  margin-right: 8px;
+}
+
+#add-custom-from-picker.hidden {
+  display: none;
+}
+
+/* 입력 섹션 */
+.custom-input-section .form-group {
+  margin-bottom: 16px;
+}
+
+.custom-input-section label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.required-mark {
+  color: #e74c3c;
+  margin-left: 2px;
+}
+
+.custom-input-section input[type="text"]:invalid:not(:placeholder-shown),
+.custom-input-section textarea:invalid:not(:placeholder-shown) {
+  border-color: #e74c3c;
+}
+
+.custom-input-section input[type="text"]:focus:invalid,
+.custom-input-section textarea:focus:invalid {
+  border-color: #e74c3c;
+}
+
+.custom-input-section input[type="text"],
+.custom-input-section textarea {
+  width: 100%;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.custom-input-section input[type="text"]:focus,
+.custom-input-section textarea:focus {
+  border-color: var(--orange);
+}
+
+.custom-input-section textarea {
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 200px;
+}
+
+/* 결과 섹션 */
+.custom-result-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+}
+
+.custom-result-section h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.custom-result-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* 결과 테이블 */
+.result-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.result-table th,
+.result-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.result-table th {
+  background: var(--orange-soft);
+  font-weight: 700;
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.result-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.result-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.result-table input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.result-table input:focus {
+  border-color: var(--orange);
+}
+
+.result-table .edit-ja {
+  font-weight: 700;
+}
+
+.result-table .edit-ruby {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.delete-row-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.delete-row-btn:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* 모달 액션 버튼 */
+.custom-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.delete-item-btn {
+  margin-right: auto;
+  background: var(--red);
+  color: white;
+  box-shadow: 0 8px 16px rgba(228, 69, 58, 0.25);
+}
+
+.delete-item-btn:hover {
+  background: #d13329;
+}
+
+#delete-confirm-overlay {
+  z-index: 30;
+}
+
+#delete-confirm-overlay .panel {
+  width: min(360px, 100%);
+  padding: 28px 24px 20px;
+}
+
+.delete-confirm-panel h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.delete-confirm-panel p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.delete-confirm-actions .delete-item-btn {
+  margin-right: 0;
+}
+
+/* 모바일 대응 */
+@media (max-width: 640px) {
+  .custom-modal-panel {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .result-table-wrap {
+    font-size: 13px;
+  }
+  
+  .result-table input {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  
+  .card-edit-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+}
+

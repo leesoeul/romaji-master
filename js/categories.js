@@ -312,7 +312,7 @@ const IT_ITEMS = [
   I("トランザクション", "toranzakusyonn", "트랜잭션"),
   I("バグ", "bagu", "버그"),
   I("セキュリティ", "sekyuriti", "보안"),
-  I("パフォーマンス", "pahomansu", "성능"),
+  I("パフォーマンス", "paho-mansu", "성능"),
   I("パイプライン", "paipurain", "파이프라인"),
   I("仕様", "siyou", "사양", "仕様:しよう"),
   I("設計", "sekkei", "설계", "設計:せっけい"),
