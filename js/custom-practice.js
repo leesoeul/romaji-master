@@ -99,8 +99,8 @@ class CustomPracticeManager {
 async function analyzeJapaneseLines(lines) {
   // Phase 2: 실제 백엔드 API 호출
   const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-     ? 'http://localhost:8001'
-     : 'https://romaji-master.onrender.com';
+     ? 'http://localhost:8001/api/analyze-japanese'
+     : 'https://romaji-master.onrender.com/api/analyze-japanese';
   
   try {
     const response = await fetch(API_URL, {
